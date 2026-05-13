@@ -19,6 +19,56 @@
         {% endif %}
     </head>
     <body>
+        <nav>
+            <div class="container d-flex align-items-center justify-content-between">
+                <a href="/">
+                    Blogtech
+                </a>
+                <ul class="list-unstyled navbar">
+                    <li class="mx-2">
+                        <a href="/">Accueil</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Catégories
+                        </a>
+                        <ul class="dropdown-menu">
+                            {% for category in categories_menu %}
+                                <li>
+                                    {# <a class="dropdown-item" href="{{ path('app_categorie_produits', {slug: categorie.slug}) }}"> #}
+                                    <a href="{{ path('app_category', {slug: category.slug}) }}">
+                                        {{ category.name }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    {% if app.user %}
+                        <li class="mx-2">
+                            <a href="/logout">Déconnexion</a>
+                        </li>
+                    {% else %}
+                        <li class="mx-2">
+                            <a href="/login">Connexion</a>
+                        </li>
+                    {% endif %}
+                    
+                </ul>
+            </div>
+        </nav>
         {% block body %}{% endblock %}
+        <footer>
+            <div class="row text-center">
+                <div class="col-12 col-md-4">
+                    06/05/2024
+                </div>
+                <div class="col-12 col-md-4">
+                    Blogtech
+                </div>
+                <div class="col-12 col-md-4">
+                    ECF3
+                </div>
+            </div>
+        </footer>
     </body>
 </html>

@@ -1,0 +1,61 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Comment index{% endblock %}
+
+{% block admin_content %}
+    <h1>Comment index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Content</th>
+                <th>Auteur</th>
+                <th>CreatedAt</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for comment in comments %}
+            <tr 
+            {# Même contrôleur pour tous les commentaires  #}
+            data-controller="toggle-status"
+            {# Mais l'url est différente par contre, on lui passe l'id de chaque commentaire #}
+            data-toggle-status-url-value="{{ path('admin_comment_toggle_status', { id: comment.id }) }}"
+            {# Et on passe également la valeur du staut ACTUEL du commentaire (pour pouvoir en déduire le contraire) #}
+            data-toggle-status-approved-value="{{ comment.approved ? 'true' : 'false' }}"
+            >
+                <td>{{ comment.id }}</td>
+                <td>{{ comment.content }}</td>
+                <td>{{ comment.author }}</td>
+                <td>{{ comment.createdAt ? comment.createdAt|date('d/m/Y') : '' }}</td>
+                <td>
+                    <span
+                        {# On déclare la target "badge" pour en modifier la classe et le texte une fois le statut changé #}
+                        data-toggle-status-target="badge"
+                        class="badge {{ comment.approved ? 'bg-success' : 'bg-warning text-dark' }}"
+                    >
+                        {{ comment.approved ? 'Approuvé' : 'En attente' }}
+                    </span>
+                </td>
+                <td>
+                    <button
+                        {# On déclare la target "button" pour en modifier la classe et le texte une fois le statut changé #}
+                        {# Et on lui assigne également l'évènement qui déclenche la modification sur data-action #}
+                        data-toggle-status-target="button"
+                        data-action="click->toggle-status#toggle"
+                        class="btn btn-sm {{ comment.approved ? 'btn-outline-danger' : 'btn-outline-success' }}"
+                    >
+                        {{ comment.approved ? '✕ Désapprouver' : '✓ Approuver' }}
+                    </button>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

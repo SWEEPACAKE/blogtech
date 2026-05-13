@@ -1,0 +1,63 @@
+{# templates/admin/base.html.twig #}
+{% extends 'base.html.twig' %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+{% endblock %}
+{% block body %}
+<div class="container-fluid" data-controller="nav-toggle">
+    <div class="row">
+        <nav class="col-md-2 min-vh-100 p-0" id="admin_menu">
+            <div class="d-flex align-items-center justify-content-between mb-2 py-3 px-2">
+                <h5 class="text-white mb-0">
+                    Blogtech Admin
+                </h5>
+            </div>
+            <ul class="nav flex-column" id="menuAdmin">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ path('app_admin_dashboard') }}">
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ path('app_admin_category_index') }}">
+                        Catégories
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ path('app_admin_article_index') }}">
+                        Articles
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="{{ path('app_admin_comment_index') }}">
+                        Commentaires
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        {# Contenu principal #}
+        <main class="col-md-10 offset-md-2 min-vh-100 px-0" id="adminPanel">
+            <div id="bandeauAdmin" class="d-flex justify-content-between align-items-center p-3 shadow-sm">
+                <div id="filAriane">
+                    <a href="{{ path('app_admin_dashboard') }}">Admin</a>
+                </div>
+                <div class="dropdown" id="userDropdown">
+                    <div class="dropdown-toggle hoverHighlight" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        {{ app.user.email }} <i class="fa-solid fa-user"></i>
+                    </div>
+                    <a class="text-danger" href="{{ path('app_logout') }}">
+                        Déconnexion
+                    </a>
+                </div>
+            </div>
+            <div class="p-3" id="adminContent">
+                {% block admin_content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

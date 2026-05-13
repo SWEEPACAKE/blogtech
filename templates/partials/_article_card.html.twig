@@ -1,0 +1,9 @@
+<div class="col-12 col-md-4 my-2">
+    <div class="card w-100 p-3 h-100">
+        <h4>{{ article.title }}</h4>
+        <small>Crée le {{ article.createdAt| date('d/m/Y') }} par {{ article.author }}</small>
+        <h6>Catégories : {{ article.categories| join(', ') }}</h6>
+        <p>{{ article.content| slice(0, 50) }} ...</p>
+        <a href="{{ path('app_article_detail', {id: article.id}) }}" class="btn btn-primary">En savoir +</a>
+    </div>
+</div>
